@@ -272,7 +272,7 @@ html[data-theme="dark"] .media-link:focus-visible::after {
   max-width: 580px;
 }
 .field-article .photo-pair.screenshots {
-  max-width: 680px;
+  max-width: 580px;
   grid-template-columns: 1.4275fr 1.0953fr;
   align-items: start;
 }
