@@ -370,10 +370,6 @@ html[data-theme="dark"] .media-link:focus-visible::after {
   color: var(--color-text);
   line-height: 1.42;
 }
-.project-org {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
-}
 
 .project-body {
   padding: 4px 6px 20px 62px;
