@@ -428,7 +428,6 @@ html[data-theme="dark"] .media-link:focus-visible::after {
 }
 .pub-author-self { color: var(--color-text); font-weight: 500; }
 .pub-venue { font-style: italic; }
-.pub-award { color: var(--color-text); font-weight: 500; }
 .pub-footnote {
   margin-top: 12px;
   font-size: 0.78rem;
