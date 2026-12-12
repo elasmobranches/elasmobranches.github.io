@@ -26,7 +26,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/style.css?v=32">
 </head>
 <body>
   <header class="site-header">
@@ -36,7 +36,7 @@
         <span>DongSeok Shin</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#education">Background</a>
+        <a href="#background">Background</a>
         <a href="#publications">Publications</a>
         <a href="#scholarships">Scholarships</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch light/dark theme">
@@ -52,13 +52,13 @@
     </div>
   </header>
 
-  <main class="wrapper page-content" id="main-content">
+  <main class="wrapper page-content">
     <section class="profile-header">
       <div class="profile-header-inner">
         <div class="profile-photo-wrap">
           <img class="profile-photo" src="assets/media/profile-photo.jpg" width="184" height="184" alt="Portrait of DongSeok Shin">
         </div>
-        <div class="profile-intro">
+        <div>
           <h1 class="profile-name">DongSeok Shin</h1>
           <p class="profile-role">Interested in computer vision, robot vision in agriculture, and on-device optimization</p>
           <div class="profile-quicklinks">
@@ -71,7 +71,7 @@
       </div>
     </section>
 
-    <section class="content-section" id="education">
+    <section class="content-section" id="background">
       <h2 class="section-title">Background</h2>
 
       <ul class="clean-list">
@@ -162,7 +162,7 @@
               <span class="pub-year"></span>
               <div class="pub-body">
                 <span class="pub-title">An Empirical Study on Class-Wise Effects of Pseudo-Depth Fusion in Greenhouse Navigation Segmentation</span>
-                <span class="pub-cite"><span class="pub-author-self">D. Shin</span>, Hyeonji Park, S. Ha, D. Lee, Y. Kim, Hyeongjin Park, C. H. Baek, H. K. Suh* &middot; <span class="pub-venue">Korean Society for Agricultural Machinery (KSAM)</span> (Best Presentation Award)</span>
+                <span class="pub-cite"><span class="pub-author-self">D. Shin</span>, H. Park, S. Ha, D. Lee, Y. Kim, H. Park, C. H. Baek, H. K. Suh* &middot; <span class="pub-venue">Korean Society for Agricultural Machinery (KSAM)</span> &middot; Best Presentation Award</span>
               </div>
             </div>
           </li>
@@ -203,8 +203,8 @@
             </div>
           </li>
         </ul>
-        <p class="pub-footnote">* Corresponding author</p>
       </div>
+      <p class="pub-footnote">* Corresponding author</p>
     </section>
 
     <section class="content-section" id="scholarships">
@@ -267,16 +267,24 @@
   </footer>
 
   <script>
-    document.getElementById("theme-toggle").addEventListener("click", function () {
+    (function () {
+      var btn = document.getElementById("theme-toggle");
       var root = document.documentElement;
-      if (root.getAttribute("data-theme") === "dark") {
-        root.removeAttribute("data-theme");
-        try { localStorage.setItem("theme", "light"); } catch (e) {}
-      } else {
-        root.setAttribute("data-theme", "dark");
-        try { localStorage.setItem("theme", "dark"); } catch (e) {}
+      function syncAria() {
+        btn.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false");
       }
-    });
+      syncAria();
+      btn.addEventListener("click", function () {
+        if (root.getAttribute("data-theme") === "dark") {
+          root.removeAttribute("data-theme");
+          try { localStorage.setItem("theme", "light"); } catch (e) {}
+        } else {
+          root.setAttribute("data-theme", "dark");
+          try { localStorage.setItem("theme", "dark"); } catch (e) {}
+        }
+        syncAria();
+      });
+    })();
   </script>
 </body>
 </html>
