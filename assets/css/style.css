@@ -327,11 +327,11 @@ html[data-theme="dark"] .media-link:focus-visible::after {
   list-style: none;
   cursor: pointer;
   display: grid;
-  grid-template-columns: 18px 1fr;
+  grid-template-columns: 48px 18px 1fr;
   gap: 8px 10px;
-  padding: 10px 6px;
+  padding: 10px 2px;
   border-radius: 6px;
-  align-items: start;
+  align-items: baseline;
   user-select: none;
   transition: background-color 0.14s ease;
 }
@@ -365,19 +365,18 @@ html[data-theme="dark"] .media-link:focus-visible::after {
   gap: 4px 10px;
 }
 .project-title {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--color-text);
   line-height: 1.42;
 }
-.project-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+.project-org {
+  font-size: 0.82rem;
   color: var(--color-text-muted);
 }
 
 .project-body {
-  padding: 4px 6px 20px 28px;
+  padding: 4px 6px 20px 62px;
   font-size: 0.89rem;
   line-height: 1.58;
 }
@@ -538,6 +537,7 @@ html[data-theme="dark"] .media-link:focus-visible::after {
 @media (max-width: 560px) {
   .site-nav a { font-size: 0.84rem; }
   .publication-row { grid-template-columns: 42px 1fr; gap: 10px; padding: 7px 2px; }
+  .project-summary { grid-template-columns: 42px 16px 1fr; gap: 6px 8px; }
   .field-article .photo-pair { gap: 10px; }
   .field-article .photo-pair:has(.media-video) { grid-template-columns: 1fr; max-width: 300px; }
   .intro-photo-row { grid-template-columns: 1fr; gap: 14px; max-width: 100%; }
